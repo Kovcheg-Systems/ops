@@ -1,0 +1,11 @@
+{
+  "endpoints": [
+    {"name": "gateway", "url": "https://api.doroga-bunker.ru/health", "health_json": true},
+    {"name": "site", "url": "https://kovcheg-systems.ru"}
+  ],
+  "tls_hosts": ["api.doroga-bunker.ru", "kovcheg-systems.ru"],
+  "disk_path": "/",
+  "meminfo_path": "/proc/meminfo",
+  "containers_file": "/run/storozh/containers.txt",
+  "expected_containers": ["deploy-gateway-1", "kovcheg-bot", "axel-axel-api-1"]
+}

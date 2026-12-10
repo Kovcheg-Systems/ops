@@ -1,0 +1,20 @@
+[Unit]
+Description=Сторож — проверка инфраструктуры
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=storozh
+Group=storozh
+WorkingDirectory=/opt/storozh
+ExecStart=/usr/bin/python3 -m storozh
+EnvironmentFile=-/etc/storozh/secrets.env
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=-/run/storozh/containers.txt
+ReadWritePaths=-/var/lib/storozh
+MemoryMax=50M
+RuntimeMaxSec=45

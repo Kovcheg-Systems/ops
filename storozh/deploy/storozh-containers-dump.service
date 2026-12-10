@@ -1,0 +1,6 @@
+[Unit]
+Description=Снимок состояний Docker-контейнеров для Сторожа
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/containers-dump.sh
