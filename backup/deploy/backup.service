@@ -1,0 +1,25 @@
+[Unit]
+Description=Encrypted Kovcheg backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=backup
+Group=backup
+EnvironmentFile=/etc/kovcheg-backup/backup.env
+ExecStart=/usr/bin/python3 /opt/kovcheg-backup/backup.py run --config /etc/kovcheg-backup/config.json
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+MemoryMax=300M
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/kovcheg-backup/tmp /var/lib/kovcheg-backup/cache /var/lib/kovcheg-backup/events
+Environment=RESTIC_CACHE_DIR=/var/lib/kovcheg-backup/cache

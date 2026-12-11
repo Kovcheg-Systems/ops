@@ -1,0 +1,16 @@
+{
+  "temp_parent": "/var/lib/kovcheg-backup/tmp",
+  "event_file": "/var/lib/kovcheg-backup/events/backup-event.json",
+  "databases": [
+    {"name": "gateway.db", "source": "/root/Barabashka/server/data/gateway.db", "note": "Фактический путь из архитектуры; выдать backup точечные ACL."},
+    {"name": "bot.db", "source": "/var/lib/docker/volumes/kovcheg-data/_data/bot.db", "note": "Только один файл volume; подтвердить реальный mount и read-only ACL. Docker socket не используется."}
+  ],
+  "config_files": [
+    {"name": "gateway.env", "source": "/root/Barabashka/server/.env"},
+    {"name": "bunker-compose.yml", "source": "/root/Barabashka/server/deploy/docker-compose.bunker.yml"},
+    {"name": "bot.env", "source": "/root/kovcheg-bot/.env"}
+  ],
+  "disabled_databases": [
+    {"name": "axel-data", "source": "/var/lib/kovcheg-axel/", "note": "Включить после подтверждения формата данных и backup.sh владельцем Axel-Reels."}
+  ]
+}

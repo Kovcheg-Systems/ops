@@ -14,3 +14,7 @@
 | `inv` | инвентаризация (только чтение) |
 
 Скрипты бункера лежат в приватном репозитории продукта, не здесь.
+
+## Резервное копирование бункера (`backup/`)
+
+**Статус: прототип.** Код и 10 тестов без сети; restic, S3 и systemd на сервере не проверялись, на бункере не развёрнуто. Шифрованные копии баз и конфигурации через restic, событие `backup_success`/`backup_failed` для «Сторожа». Архитектура: `docs/products/backup-architecture.md` в репозитории kovcheg-systems-strategy-core. Инструкции: `backup/README.md`, `backup/docs/PERMISSIONS.md`, `backup/docs/RESTORE.md`. Тесты запускаются из корня репозитория: `python3 -m pytest -q backup`.
